@@ -1,0 +1,18 @@
+FROM python:3.10
+
+WORKDIR /app
+
+# Copy requirements and install dependencies
+COPY requirements.txt requirements.txt
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY . .
+
+# Expose port
+EXPOSE 5555
+
+# Run the Celery worker
+CMD ["celery", "-A", "backend.worker", "worker", "--loglevel=info", "--concurrency=2"]
+
+
